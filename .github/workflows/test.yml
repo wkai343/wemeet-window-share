@@ -1,0 +1,30 @@
+name: Portal tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: registry.fedoraproject.org/fedora:45
+    timeout-minutes: 10
+    steps:
+      - name: Install test dependencies
+        run: |
+          dnf -y --setopt=install_weak_deps=False install git-core make tar gzip \
+            python3 python3-gobject-base dbus-daemon xdg-desktop-portal gsettings-desktop-schemas
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Test in isolated sessions
+        run: make test
+      - name: Verify source package
+        run: |
+          make dist
+          cd dist
+          sha256sum --check wemeet-window-share.tar.gz.sha256
+          tar -xzf wemeet-window-share.tar.gz
+          cd wemeet-window-share/
+          make test-unit
