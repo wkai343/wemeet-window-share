@@ -102,7 +102,7 @@ The installer uses exclusive file creation, preserves existing files and attempt
 | Only monitors, or no dialog | Confirm the Flatpak app ID, quit fully and relaunch. Check `status` and `systemctl --user status wemeet-niri-portal.service`. |
 | Existing `default` or ScreenCast preference | Review [portal configuration precedence](https://flatpak.github.io/xdg-desktop-portal/docs/portals.conf.html). Preserve your existing configuration. |
 | Windows appear but the dynamic target is missing | Check the Niri version and GNOME ScreenCast backend. Individual windows can be shared independently. |
-| Crash while resizing or switching targets | The tool adjusts source selection and call order only. It cannot fix video buffer handling inside WeMeet. Test before a meeting and consider keeping the window size fixed. |
+| WeMeet crashes when resizing a window or switching targets | Try [PipeWire Guard](https://github.com/YoungJurry/wemeet-screenshare-fix/blob/1d9c703e50fbdd4229f008b140a8e4888c149f8c/src/guard.c) from [YoungJurry/wemeet-screenshare-fix](https://github.com/YoungJurry/wemeet-screenshare-fix). On Niri, we used a separate launcher to load Guard into the WeMeet Flatpak `3.26.10.401`. The crash did not recur in our test meeting. Guard and the launcher are separate from this project. |
 | Another app cannot share | Stop active casts and follow the uninstall steps to restore previous routing. |
 
 An independent community project unaffiliated with Tencent, Niri or GNOME. Distributed under the [MIT License](LICENSE). No Tencent client files, icons or third-party patches are included.

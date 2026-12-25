@@ -104,7 +104,7 @@ binds {
 | 只有显示器或没有弹窗 | 确认客户端为 `com.tencent.wemeet`，完全退出后重开。检查 `status` 的当前路由和 `systemctl --user status wemeet-niri-portal.service`。 |
 | 已有 `default` 或 ScreenCast 配置 | 先查看 [Portal 配置优先级](https://flatpak.github.io/xdg-desktop-portal/docs/portals.conf.html)。请保留已有配置，不要为了安装而直接删除它。 |
 | 有窗口页，没有动态目标 | 检查 Niri 版本和 GNOME ScreenCast 后端。普通窗口共享可单独使用。 |
-| 调整窗口尺寸或切换目标时客户端闪退 | 本工具只扩展来源和协调调用顺序，无法处理客户端内部的视频缓冲区。重要会议前请先测试，必要时保持窗口大小固定。 |
+| 调整窗口大小或切换动态目标时腾讯会议闪退 | 可搭配 [YoungJurry/wemeet-screenshare-fix](https://github.com/YoungJurry/wemeet-screenshare-fix) 的 [PipeWire Guard](https://github.com/YoungJurry/wemeet-screenshare-fix/blob/1d9c703e50fbdd4229f008b140a8e4888c149f8c/src/guard.c) 使用。在 Niri 上用独立启动器为 Flatpak 版 `3.26.10.401` 加载 Guard 后，空会议测试中未再闪退。本项目不含 Guard 和该启动器。 |
 | 其他应用共享异常 | 停止共享后按上面的卸载步骤恢复原路由。 |
 
 本项目与腾讯、Niri 和 GNOME 官方无隶属关系。源码按 [MIT 许可证](LICENSE) 发布，不包含腾讯会议客户端、图标或第三方补丁。
